@@ -17,7 +17,6 @@ from qadris_datasourcediscovery.enrich import (
     infer_response_format,
 )
 
-
 # =====================================================================
 # infer_granularity
 # =====================================================================

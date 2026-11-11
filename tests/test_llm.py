@@ -15,7 +15,6 @@ from qadris_datasourcediscovery.llm import (
     load_prompt_template,
 )
 
-
 # =====================================================================
 # _fix_malformed_json
 # =====================================================================

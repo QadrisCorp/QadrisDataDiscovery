@@ -12,14 +12,12 @@ from __future__ import annotations
 import json
 import logging
 from collections import Counter
-from datetime import datetime, timezone
-from pathlib import Path
+from datetime import UTC, datetime
 from typing import Any
 
 from qadris_datasourcediscovery.catalog import EndpointInfo
 from qadris_datasourcediscovery.config import DiscoverySettings
 from qadris_datasourcediscovery.registry import SOURCE_REGISTRY, get_market
-
 from qadris_datasourcediscovery.store import CatalogDB
 
 logger = logging.getLogger(__name__)
@@ -90,11 +88,12 @@ def generate_catalog_json(
             "title": "Official Financial Data Catalog (Taiwan & Japan)",
             "description": (
                 "Machine-readable catalog of official financial data API endpoints: "
-                "Taiwan (TWSE, TPEx, MOPS, TDCC) and Japan (J-Quants, EDINET, TDnet, JPX). "
-                "Designed for AI agents to discover official financial data sources."
+                "Taiwan (TWSE, TPEx, MOPS, TDCC) and Japan (J-Quants, EDINET, "
+                "TDnet, JPX). Designed for AI agents to discover official "
+                "financial data sources."
             ),
             "version": "2.0.0",
-            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "generated_at": datetime.now(UTC).isoformat(),
             "total_endpoints": len(endpoints),
             "sources": SOURCE_META,
         },
@@ -194,7 +193,8 @@ components:
           type: integer
         sources:
           type: object
-          description: "Map of source key (twse/tpex/mops/tdcc/jquants/edinet/tdnet/jpx) to metadata"
+          description: "Map of source key (twse/tpex/mops/tdcc/jquants/edinet/\
+tdnet/jpx) to metadata"
           additionalProperties:
             type: object
             properties:
@@ -596,7 +596,8 @@ function render() {{
     <div class="endpoint" onclick="this.classList.toggle('expanded')">
       <div class="endpoint-header">
         <span class="endpoint-title">${{ep.description || ep.path}}</span>
-        <span class="endpoint-source">${{ep.source.toUpperCase()}} / ${{ep.endpoint_type}}</span>
+        <span class="endpoint-source">${{ep.source.toUpperCase()}} / \
+${{ep.endpoint_type}}</span>
       </div>
       <div class="endpoint-desc">${{ep.path}}</div>
       <div class="endpoint-tags">
@@ -605,14 +606,29 @@ function render() {{
         ${{ep.supports_history ? '<span class="tag">history</span>' : ""}}
       </div>
       <div class="endpoint-detail">
-        <div class="detail-row"><span class="detail-label">URL</span><span class="detail-value"><a href="${{ep.url}}" target="_blank">${{ep.url}}</a></span></div>
-        <div class="detail-row"><span class="detail-label">Method</span><span class="detail-value">${{ep.method}}</span></div>
-        ${{ep.fields_summary ? `<div class="detail-row"><span class="detail-label">Fields Summary</span><span class="detail-value">${{ep.fields_summary}}</span></div>` : ""}}
-        ${{ep.sample_fields.length ? `<div class="detail-row"><span class="detail-label">Sample Fields</span><span class="detail-value">${{ep.sample_fields.join(", ")}}</span></div>` : ""}}
-        ${{ep.coverage ? `<div class="detail-row"><span class="detail-label">Coverage</span><span class="detail-value">${{ep.coverage}}</span></div>` : ""}}
-        ${{ep.id_field ? `<div class="detail-row"><span class="detail-label">ID Field</span><span class="detail-value">${{ep.id_field}}</span></div>` : ""}}
-        ${{ep.history_method ? `<div class="detail-row"><span class="detail-label">History Method</span><span class="detail-value">${{ep.history_method}}</span></div>` : ""}}
-        ${{ep.request_example ? `<div class="detail-row"><span class="detail-label">Request Example</span></div><pre>${{JSON.stringify(ep.request_example, null, 2)}}</pre>` : ""}}
+        <div class="detail-row"><span class="detail-label">URL</span>\
+<span class="detail-value">\
+<a href="${{ep.url}}" target="_blank">${{ep.url}}</a></span></div>
+        <div class="detail-row"><span class="detail-label">Method</span>\
+<span class="detail-value">${{ep.method}}</span></div>
+        ${{ep.fields_summary ? `<div class="detail-row">\
+<span class="detail-label">Fields Summary</span>\
+<span class="detail-value">${{ep.fields_summary}}</span></div>` : ""}}
+        ${{ep.sample_fields.length ? `<div class="detail-row">\
+<span class="detail-label">Sample Fields</span>\
+<span class="detail-value">${{ep.sample_fields.join(", ")}}</span></div>` : ""}}
+        ${{ep.coverage ? `<div class="detail-row">\
+<span class="detail-label">Coverage</span>\
+<span class="detail-value">${{ep.coverage}}</span></div>` : ""}}
+        ${{ep.id_field ? `<div class="detail-row">\
+<span class="detail-label">ID Field</span>\
+<span class="detail-value">${{ep.id_field}}</span></div>` : ""}}
+        ${{ep.history_method ? `<div class="detail-row">\
+<span class="detail-label">History Method</span>\
+<span class="detail-value">${{ep.history_method}}</span></div>` : ""}}
+        ${{ep.request_example ? `<div class="detail-row">\
+<span class="detail-label">Request Example</span></div>\
+<pre>${{JSON.stringify(ep.request_example, null, 2)}}</pre>` : ""}}
       </div>
     </div>
   `).join("");
@@ -646,7 +662,11 @@ def main() -> None:
     endpoints = [
         ep for ep in all_eps if ep.status == "ok" and ep.state == "enriched"
     ]
-    logger.info("Selected %d endpoints (OK + enriched) out of %d total", len(endpoints), len(all_eps))
+    logger.info(
+        "Selected %d endpoints (OK + enriched) out of %d total",
+        len(endpoints),
+        len(all_eps),
+    )
 
     # Sort by source, then category, then path
     endpoints.sort(key=lambda e: (e.source, e.category, e.path))

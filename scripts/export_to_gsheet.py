@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import json
-import sys
 from pathlib import Path
 
 import gspread
@@ -12,7 +10,11 @@ from google.oauth2.service_account import Credentials
 from qadris_datasourcediscovery.config import DiscoverySettings
 from qadris_datasourcediscovery.store import CatalogDB
 
-CREDENTIALS_PATH = Path(__file__).resolve().parent.parent / "credentials" / "client_secret_chubear.json"
+CREDENTIALS_PATH = (
+    Path(__file__).resolve().parent.parent
+    / "credentials"
+    / "client_secret_chubear.json"
+)
 SHEET_ID = "1dmCA3H9dSte3a2t9D8NjebQIkgGjmyhygaHOtYwGoEw"
 WORKSHEET_NAME = "endpoints"
 

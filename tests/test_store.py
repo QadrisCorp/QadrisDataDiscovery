@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from qadris_datasourcediscovery.catalog import EndpointInfo
 from qadris_datasourcediscovery.store.database import CatalogDB
 
@@ -195,9 +197,7 @@ class TestCatalogDBCount:
 
 
 class TestCatalogDBContextManager:
-    def test_context_manager(self, tmp_path: "Path") -> None:
-        from pathlib import Path
-
+    def test_context_manager(self, tmp_path: Path) -> None:
         db_path = Path(tmp_path) / "ctx.db"
         with CatalogDB(db_path) as db:
             ep = EndpointInfo(source="twse", endpoint_type="web", path="/x")
